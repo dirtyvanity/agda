@@ -1190,6 +1190,8 @@ instance PrettyTCM TypeError where
 
     OperatorInformation sects (OpScope _ globals locals) err ->
       prettyTCM err
+        $$
+      maybe empty (prettyTCM . NotInScope) missingOperator
         $+$
       fsep (pwords "Operators used in the grammar:")
         $$
@@ -1212,6 +1214,17 @@ instance PrettyTCM TypeError where
           nest 2 (fsep (map text relevantSimpleNames))
 
       where
+      -- Issue #3632: unlike a partial section, a name with holes at
+      -- both ends (like _⇒_) must itself be in scope.
+      missingOperator = listToMaybe
+        [ q
+        | NoParseForApplication es <- [err]
+        , C.Ident q@(C.QName n) <- List2.toList es
+        , C.isInfix n
+        , Map.notMember q globals
+        , n `notElem` AssocList.keys locals
+        ]
+
       -- Andreas, 2025-12-17, issue #3677
       -- Prepare a list of names in scope that might clash with the operators.
       -- For now, disregard qualified names.

@@ -1,0 +1,10 @@
+Issue3632.agda:9.5-17: error: [NoParseForApplication]
+Could not parse the application _⇒_ <infix>_
+Not in scope:
+  _⇒_ at Issue3632.agda:9.5-8
+    (did you mean
+       'A._⇒_' or
+       'B._⇒_'?)
+Operators used in the grammar:
+  <infix>_ (postfix operator section, level 20) [_<infix>_ (Issue3632.agda:6.11-20)]
+when scope checking _⇒_ <infix>_
